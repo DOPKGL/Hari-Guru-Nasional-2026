@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hari Guru Nasional - SMPIT Bina Insani TJQ</title>
+<style>
+:root{--hijau:#1f5d46;--krem:#fbf4e4;--emas:#d9a441;--tinta:#2b2a26}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:var(--krem);color:var(--tinta);overflow-x:hidden}
+/* Intro */
+#intro{position:fixed;inset:0;background:var(--hijau);z-index:99;display:flex;flex-direction:column;
+align-items:center;justify-content:center;color:var(--krem);text-align:center;padding:20px;
+transition:transform 1.2s cubic-bezier(.77,0,.18,1)}
+#intro.buka{transform:translateY(-100%)}
+#intro .lingkar{width:110px;height:110px;border-radius:50%;border:3px solid var(--emas);
+display:grid;place-items:center;font-size:48px;animation:putar 3s ease-in-out infinite}
+@keyframes putar{50%{transform:rotate(12deg) scale(1.1)}}
+#ketik{margin-top:24px;font-size:1.4rem;min-height:2em}
+#masuk{margin-top:26px;padding:12px 30px;border:2px solid var(--emas);background:none;color:var(--emas);
+font:inherit;border-radius:30px;opacity:0;transition:.6s;cursor:pointer}
+#masuk.tampil{opacity:1}
+/* Header */
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:12px;padding:10px 16px;
+background:rgba(251,244,228,.92);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid #e6d9b8}
+.logo{width:52px;height:52px;border-radius:50%;border:2px dashed var(--emas);overflow:hidden;
+display:grid;place-items:center;font-size:10px;text-align:center;flex:none;background:#fff}
+.logo img{width:100%;height:100%;object-fit:cover}
+header b{font-size:.95rem;line-height:1.2;color:var(--hijau)}
+/* Hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+text-align:center;padding:100px 22px 50px}
+.hero small{letter-spacing:4px;color:var(--emas);font-weight:bold}
+.hero h1{font-size:clamp(2.2rem,9vw,4.5rem);color:var(--hijau);margin:12px 0;line-height:1.1}
+.hero p{max-width:520px;font-size:1.1rem;line-height:1.6}
+.tanggal{margin-top:18px;padding:6px 18px;border:1px solid var(--emas);border-radius:20px}
+#daun{position:fixed;inset:0;pointer-events:none;z-index:5}
+/* Bagian */
+section{padding:60px 22px;max-width:760px;margin:auto}
+h2{color:var(--hijau);font-size:1.8rem;margin-bottom:6px}
+.garis{width:60px;height:4px;background:var(--emas);margin-bottom:22px}
+.muncul{opacity:0;transform:translateY(40px);transition:1s}
+.muncul.lihat{opacity:1;transform:none}
+.foto{border:6px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.18);transform:rotate(-1.5deg);background:#fff}
+.foto .slot{aspect-ratio:4/3;display:grid;place-items:center;background:#efe6cc;text-align:center;padding:10px;color:#7a6a3c}
+.foto img{width:100%;display:block}
+.foto figcaption{padding:12px;text-align:center;font-style:italic}
+.kutipan{background:var(--hijau);color:var(--krem);border-radius:18px;padding:34px 26px;text-align:center;
+min-height:190px;display:flex;flex-direction:column;justify-content:center;transition:opacity .6s}
+.kutipan q{font-size:1.3rem;line-height:1.5}
+.kutipan span{margin-top:14px;color:var(--emas)}
+.ucapan p{line-height:1.8;margin-bottom:14px;font-size:1.05rem}
+footer{text-align:center;padding:40px 20px;background:var(--hijau);color:var(--krem);font-size:.9rem;line-height:1.8}
+footer .pembuat{margin-top:14px;padding-top:14px;border-top:1px solid rgba(217,164,65,.5);color:var(--emas)}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="lingkar">📖</div>
+  <div id="ketik"></div>
+  <button id="masuk">Masuk ➜</button>
+</div>
+
+<canvas id="daun"></canvas>
+
+<header>
+  <div class="logo"><img src="logo.jpg" alt="Logo" onerror="this.parentNode.textContent='LOGO SEKOLAH'"></div>
+  <b>SMPIT Bina Insani TJQ</b>
+</header>
+
+<div class="hero">
+  <small>HARI GURU NASIONAL</small>
+  <h1>Terima Kasih, Guruku</h1>
+  <p>Dari tangan dan doamu, kami belajar membaca dunia dan menjadi manusia yang lebih baik.</p>
+  <div class="tanggal">25 November</div>
+</div>
+
+<section class="muncul">
+  <h2>Kelas 7A</h2><div class="garis"></div>
+  <figure class="foto">
+    <div class="slot" id="slotFoto">Tempat foto bareng kelas 7A<br>(simpan sebagai foto-7a.jpg)</div>
+    <figcaption>Kelas 7A bersama Ustadz GunGun</figcaption>
+  </figure>
+</section>
+
+<section class="muncul">
+  <h2>Kata-Kata untuk Guru</h2><div class="garis"></div>
+  <div class="kutipan" id="kutipan"><q></q><span></span></div>
+</section>
+
+<section class="muncul ucapan">
+  <h2>Untuk Ustadz GunGun</h2><div class="garis"></div>
+  <p>Ustadz, terima kasih sudah sabar menghadapi kami di kelas 7A. Kadang kami ribut dan lupa tugas, tapi Ustadz tidak pernah berhenti mengingatkan dengan lembut.</p>
+  <p>Ilmu yang Ustadz berikan akan kami bawa seumur hidup. Semoga Allah membalas setiap lelah Ustadz dengan pahala yang berlipat.</p>
+  <p><b>— Murid-murid Kelas 7A</b></p>
+</section>
+
+<footer>
+  Selamat Hari Guru Nasional 🌿<br>SMPIT Bina Insani TJQ
+  <div class="pembuat">Pembuat Website: Jibran F.A S.Kom</div>
+</footer>
+
+<script>
+// ===== Intro: teks diketik lalu tirai terbuka =====
+const kalimat = "Selamat Hari Guru Nasional...";
+const ketik = document.getElementById('ketik'), masuk = document.getElementById('masuk');
+let i = 0;
+(function tulis(){
+  if(i < kalimat.length){ ketik.textContent += kalimat[i++]; setTimeout(tulis, 70); }
+  else masuk.classList.add('tampil');
+})();
+masuk.onclick = () => document.getElementById('intro').classList.add('buka');
+
+// ===== Foto kelas 7A =====
+const im = new Image(); im.src = 'foto-7a.jpg';
+im.onload = () => document.getElementById('slotFoto').replaceWith(im);
+
+// ===== Kata-kata bergantian =====
+const kata = [
+ ["Guru adalah lilin yang membakar dirinya untuk menerangi orang lain.","Pepatah"],
+ ["Tinta seorang ulama lebih mulia daripada darah para syuhada.","Ucapan para ulama"],
+ ["Terima kasih sudah mengajari kami dari tidak tahu menjadi tahu.","Murid 7A"],
+ ["Jasamu tak terbalas, doa kami selalu menyertaimu.","Murid 7A"],
+ ["Sebaik-baik kalian adalah yang belajar Al-Qur'an dan mengajarkannya.","HR. Bukhari"]
+];
+let k = 0; const kb = document.getElementById('kutipan');
+function ganti(){
+  kb.style.opacity = 0;
+  setTimeout(()=>{ kb.querySelector('q').textContent = kata[k][0];
+    kb.querySelector('span').textContent = '— ' + kata[k][1];
+    kb.style.opacity = 1; k = (k+1) % kata.length; }, 600);
+}
+ganti(); setInterval(ganti, 5000);
+
+// ===== Muncul saat di-scroll =====
+const io = new IntersectionObserver(e => e.forEach(x => x.isIntersecting && x.target.classList.add('lihat')), {threshold:.2});
+document.querySelectorAll('.muncul').forEach(el => io.observe(el));
+
+// ===== Daun berjatuhan =====
+const c = document.getElementById('daun'), g = c.getContext('2d');
+function ukur(){ c.width = innerWidth; c.height = innerHeight; } ukur(); onresize = ukur;
+const daun = Array.from({length:28}, () => ({x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+  r:4+Math.random()*7, v:.5+Math.random(), s:Math.random()*6.28, w:Math.random()*.03}));
+(function gerak(){
+  g.clearRect(0,0,c.width,c.height);
+  daun.forEach(d => {
+    d.y += d.v; d.s += d.w; d.x += Math.sin(d.s);
+    if(d.y > c.height + 10){ d.y = -10; d.x = Math.random()*c.width; }
+    g.save(); g.translate(d.x,d.y); g.rotate(d.s);
+    g.fillStyle = 'rgba(217,164,65,.55)';
+    g.beginPath(); g.ellipse(0,0,d.r,d.r/2,0,0,6.28); g.fill(); g.restore();
+  });
+  requestAnimationFrame(gerak);
+})();
+</script>
+</body>
+</html>
